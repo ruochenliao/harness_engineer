@@ -12,6 +12,7 @@
 | 04_planning | L3 执行编排 | 理解任务规划、分解、跟踪的差异 |
 | 05_guardrails | L6 约束恢复 | 理解权限控制、错误恢复的差异 |
 | 06_storage | L4 记忆状态 | 理解存储后端、持久化的差异 |
+| 07_skills_system | L1 信息边界 | 理解 Skills/SKILL.md vs CLAUDE.md 持久指令机制 |
 
 ## 运行方式
 

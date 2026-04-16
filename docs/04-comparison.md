@@ -15,8 +15,22 @@
 | | Deep Agents | Claude Code SDK |
 |--|------------|----------------|
 | 系统提示 | `system_prompt` 参数 | `system_prompt` + `append_system_prompt` |
-| 持久指令 | Skills 系统（SKILL.md） | CLAUDE.md（每轮重读） |
-| 特点 | 灵活但需手动管理 | CLAUDE.md 锚点不受压缩影响 |
+| 持久指令 | Skills (SKILL.md) + Memory (AGENTS.md) | CLAUDE.md（每轮重读） |
+| 加载策略 | Skills 按需懒加载；AGENTS.md 始终注入 | CLAUDE.md 每轮重读，不受压缩影响 |
+| 分层覆盖 | 后加载覆盖同名（Last One Wins） | 无分层 |
+
+**L1 深度对比 — 持久指令机制：**
+
+```
+Deep Agents:
+  AGENTS.md ──────► 始终注入系统提示（类似 CLAUDE.md）
+  SKILL.md  ──────► 按需发现 → 匹配描述 → 才读取完整内容（懒加载）
+                    适合大量指令，节省 token
+
+Claude Code SDK:
+  CLAUDE.md ──────► 每轮重读，永远不会被压缩丢掉
+                    简单直接，但无懒加载优化
+```
 
 ### L2 工具系统层
 
